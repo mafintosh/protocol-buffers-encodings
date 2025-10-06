@@ -178,12 +178,7 @@ exports.int64 = encoder(
   }
 )
 
-exports.sint32 = exports.sint64 = encoder(
-  0,
-  svarint.encode,
-  svarint.decode,
-  svarint.encodingLength
-)
+exports.sint32 = exports.sint64 = encoder(0, svarint.encode, svarint.decode, svarint.encodingLength)
 
 exports.uint32 =
   exports.uint64 =

@@ -16,21 +16,11 @@ tape('string', function (t) {
 })
 
 tape('bytes (node style)', function (t) {
-  test(
-    t,
-    encodings.bytes,
-    [Buffer.alloc(4096), Buffer.from('hi')],
-    [allocBuffer]
-  )
+  test(t, encodings.bytes, [Buffer.alloc(4096), Buffer.from('hi')], [allocBuffer])
 })
 
 tape('bytes (browser style)', function (t) {
-  test(
-    t,
-    encodings.bytes,
-    [new Uint8Array(4096), new Uint8Array([104, 105])],
-    [allocUint8Array]
-  )
+  test(t, encodings.bytes, [new Uint8Array(4096), new Uint8Array([104, 105])], [allocUint8Array])
 })
 
 tape('bool', function (t) {
@@ -54,21 +44,11 @@ tape('uint64', function (t) {
 })
 
 tape('fixed64 (node style)', function (t) {
-  test(
-    t,
-    encodings.fixed64,
-    [Buffer.from([0, 0, 0, 0, 0, 0, 0, 1])],
-    [allocBuffer]
-  )
+  test(t, encodings.fixed64, [Buffer.from([0, 0, 0, 0, 0, 0, 0, 1])], [allocBuffer])
 })
 
 tape('fixed64 (browser style)', function (t) {
-  test(
-    t,
-    encodings.fixed64,
-    [new Uint8Array([0, 0, 0, 0, 0, 0, 0, 1])],
-    [allocUint8Array]
-  )
+  test(t, encodings.fixed64, [new Uint8Array([0, 0, 0, 0, 0, 0, 0, 1])], [allocUint8Array])
 })
 
 tape('double', function (t) {
