@@ -14,7 +14,7 @@ Moved into its own module for lighter installs
 
 ## Usage
 
-``` js
+```js
 var encodings = require('protocol-buffers-encodings')
 var buf = Buffer.alloc(4096)
 
@@ -51,22 +51,22 @@ A number indicating the protobuf wire type for the encoding
 
 The following encodings are available
 
-* `encodings.bytes` - encode a buffer
-* `encodings.string` - encode a string
-* `encodings.bool` - encode a boolean
-* `encodings.uint64` - encode a uint64 to varint
-* `encodings.uint32` - encode a uint32 to varint
-* `encodings.sint64` - encode a signed int64 to a signed varint
-* `encodings.sint32` - encode a signed int32 to a signed varint
-* `encodings.int64` - encode a signed int64 to a varint
-* `encodings.int32` - encode a signed int32 to a varint
-* `encodings.fixed32` - encode a uint32 to a fixed 4 byte buffer
-* `encodings.sfixed32` - encode a signed int32 to a fixed 4 byte buffer
-* `encodings.fixed64` - encode a uint64 (represented as a buffer) to a fixed 8 byte buffer
-* `encodings.sfixed64` - encode a signed int64 (represented as a buffer) to a fixed 8 byte buffer
-* `encodings.double` - encode a double
-* `encodings.float` - encode a float
-* `encodings.enum` - encode a numeric enum as a varint
+- `encodings.bytes` - encode a buffer
+- `encodings.string` - encode a string
+- `encodings.bool` - encode a boolean
+- `encodings.uint64` - encode a uint64 to varint
+- `encodings.uint32` - encode a uint32 to varint
+- `encodings.sint64` - encode a signed int64 to a signed varint
+- `encodings.sint32` - encode a signed int32 to a signed varint
+- `encodings.int64` - encode a signed int64 to a varint
+- `encodings.int32` - encode a signed int32 to a varint
+- `encodings.fixed32` - encode a uint32 to a fixed 4 byte buffer
+- `encodings.sfixed32` - encode a signed int32 to a fixed 4 byte buffer
+- `encodings.fixed64` - encode a uint64 (represented as a buffer) to a fixed 8 byte buffer
+- `encodings.sfixed64` - encode a signed int64 (represented as a buffer) to a fixed 8 byte buffer
+- `encodings.double` - encode a double
+- `encodings.float` - encode a float
+- `encodings.enum` - encode a numeric enum as a varint
 
 ## License
 

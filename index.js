@@ -36,8 +36,9 @@ exports.skip = function (type, buffer, offset) {
   throw new Error('Unknown wire type: ' + type)
 }
 
-exports.bytes = encoder(2,
-  function encode (val, buffer, offset) {
+exports.bytes = encoder(
+  2,
+  function encode(val, buffer, offset) {
     var oldOffset = offset
     var len = bufferLength(val)
 
@@ -51,7 +52,7 @@ exports.bytes = encoder(2,
     encode.bytes = offset - oldOffset
     return buffer
   },
-  function decode (buffer, offset) {
+  function decode(buffer, offset) {
     var oldOffset = offset
 
     var len = varint.decode(buffer, offset)
@@ -63,14 +64,15 @@ exports.bytes = encoder(2,
     decode.bytes = offset - oldOffset
     return val
   },
-  function encodingLength (val) {
+  function encodingLength(val) {
     var len = bufferLength(val)
     return varint.encodingLength(len) + len
   }
 )
 
-exports.string = encoder(2,
-  function encode (val, buffer, offset) {
+exports.string = encoder(
+  2,
+  function encode(val, buffer, offset) {
     var oldOffset = offset
     var len = b4a.byteLength(val)
 
@@ -83,7 +85,7 @@ exports.string = encoder(2,
     encode.bytes = offset - oldOffset
     return buffer
   },
-  function decode (buffer, offset) {
+  function decode(buffer, offset) {
     var oldOffset = offset
 
     var len = varint.decode(buffer, offset)
@@ -95,46 +97,49 @@ exports.string = encoder(2,
     decode.bytes = offset - oldOffset
     return val
   },
-  function encodingLength (val) {
+  function encodingLength(val) {
     var len = b4a.byteLength(val)
     return varint.encodingLength(len) + len
   }
 )
 
-exports.bool = encoder(0,
-  function encode (val, buffer, offset) {
+exports.bool = encoder(
+  0,
+  function encode(val, buffer, offset) {
     buffer[offset] = val ? 1 : 0
     encode.bytes = 1
     return buffer
   },
-  function decode (buffer, offset) {
+  function decode(buffer, offset) {
     var bool = buffer[offset] > 0
     decode.bytes = 1
     return bool
   },
-  function encodingLength () {
+  function encodingLength() {
     return 1
   }
 )
 
-exports.int32 = encoder(0,
-  function encode (val, buffer, offset) {
+exports.int32 = encoder(
+  0,
+  function encode(val, buffer, offset) {
     varint.encode(val < 0 ? val + 4294967296 : val, buffer, offset)
     encode.bytes = varint.encode.bytes
     return buffer
   },
-  function decode (buffer, offset) {
+  function decode(buffer, offset) {
     var val = varint.decode(buffer, offset)
     decode.bytes = varint.decode.bytes
     return val > 2147483647 ? val - 4294967296 : val
   },
-  function encodingLength (val) {
+  function encodingLength(val) {
     return varint.encodingLength(val < 0 ? val + 4294967296 : val)
   }
 )
 
-exports.int64 = encoder(0,
-  function encode (val, buffer, offset) {
+exports.int64 = encoder(
+  0,
+  function encode(val, buffer, offset) {
     if (val < 0) {
       var last = offset + 9
       varint.encode(val * -1, buffer, offset)
@@ -152,7 +157,7 @@ exports.int64 = encoder(0,
     }
     return buffer
   },
-  function decode (buffer, offset) {
+  function decode(buffer, offset) {
     var val = varint.decode(buffer, offset)
     if (val >= Math.pow(2, 63)) {
       var limit = 9
@@ -168,110 +173,111 @@ exports.int64 = encoder(0,
     }
     return val
   },
-  function encodingLength (val) {
+  function encodingLength(val) {
     return val < 0 ? 10 : varint.encodingLength(val)
   }
 )
 
-exports.sint32 =
-exports.sint64 = encoder(0,
+exports.sint32 = exports.sint64 = encoder(
+  0,
   svarint.encode,
   svarint.decode,
   svarint.encodingLength
 )
 
 exports.uint32 =
-exports.uint64 =
-exports.enum =
-exports.varint = encoder(0,
-  varint.encode,
-  varint.decode,
-  varint.encodingLength
-)
+  exports.uint64 =
+  exports.enum =
+  exports.varint =
+    encoder(0, varint.encode, varint.decode, varint.encodingLength)
 
 // we cannot represent these in javascript so we just use buffers
-exports.fixed64 =
-exports.sfixed64 = encoder(1,
-  function encode (val, buffer, offset) {
+exports.fixed64 = exports.sfixed64 = encoder(
+  1,
+  function encode(val, buffer, offset) {
     b4a.copy(val, buffer, offset)
     encode.bytes = 8
     return buffer
   },
-  function decode (buffer, offset) {
+  function decode(buffer, offset) {
     var val = buffer.subarray(offset, offset + 8)
     decode.bytes = 8
     return val
   },
-  function encodingLength () {
+  function encodingLength() {
     return 8
   }
 )
 
-exports.double = encoder(1,
-  function encode (val, buffer, offset) {
+exports.double = encoder(
+  1,
+  function encode(val, buffer, offset) {
     b4a.writeDoubleLE(buffer, val, offset)
     encode.bytes = 8
     return buffer
   },
-  function decode (buffer, offset) {
+  function decode(buffer, offset) {
     var val = b4a.readDoubleLE(buffer, offset)
     decode.bytes = 8
     return val
   },
-  function encodingLength () {
+  function encodingLength() {
     return 8
   }
 )
 
-exports.fixed32 = encoder(5,
-  function encode (val, buffer, offset) {
+exports.fixed32 = encoder(
+  5,
+  function encode(val, buffer, offset) {
     b4a.writeUInt32LE(buffer, val, offset)
     encode.bytes = 4
     return buffer
   },
-  function decode (buffer, offset) {
+  function decode(buffer, offset) {
     var val = b4a.readUInt32LE(buffer, offset)
     decode.bytes = 4
     return val
   },
-  function encodingLength () {
+  function encodingLength() {
     return 4
   }
 )
 
-exports.sfixed32 = encoder(5,
-  function encode (val, buffer, offset) {
+exports.sfixed32 = encoder(
+  5,
+  function encode(val, buffer, offset) {
     b4a.writeInt32LE(buffer, val, offset)
     encode.bytes = 4
     return buffer
   },
-  function decode (buffer, offset) {
+  function decode(buffer, offset) {
     var val = b4a.readInt32LE(buffer, offset)
     decode.bytes = 4
     return val
   },
-  function encodingLength () {
+  function encodingLength() {
     return 4
   }
 )
 
-exports.float = encoder(5,
-  function encode (val, buffer, offset) {
+exports.float = encoder(
+  5,
+  function encode(val, buffer, offset) {
     b4a.writeFloatLE(buffer, val, offset)
     encode.bytes = 4
     return buffer
   },
-  function decode (buffer, offset) {
+  function decode(buffer, offset) {
     var val = b4a.readFloatLE(buffer, offset)
     decode.bytes = 4
     return val
   },
-  function encodingLength () {
+  function encodingLength() {
     return 4
   }
 )
 
-function encoder (type, encode, decode, encodingLength) {
+function encoder(type, encode, decode, encodingLength) {
   encode.bytes = decode.bytes = 0
 
   return {
@@ -282,6 +288,6 @@ function encoder (type, encode, decode, encodingLength) {
   }
 }
 
-function bufferLength (val) {
+function bufferLength(val) {
   return b4a.isBuffer(val) ? val.length : b4a.byteLength(val)
 }

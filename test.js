@@ -87,7 +87,7 @@ tape('sfixed32', function (t) {
   test(t, encodings.sfixed32, [-100, 4, 0, 142425])
 })
 
-function test (t, enc, vals, allocFunctions = [allocBuffer, allocUint8Array]) {
+function test(t, enc, vals, allocFunctions = [allocBuffer, allocUint8Array]) {
   if (!Array.isArray(vals)) vals = [vals]
 
   for (const allocFunction of allocFunctions) {
@@ -140,12 +140,12 @@ tape('test browser-style buffer', function (t) {
   t.end()
 })
 
-function allocBuffer (length) {
+function allocBuffer(length) {
   // Node style
   return Buffer.alloc(length)
 }
 
-function allocUint8Array (length) {
+function allocUint8Array(length) {
   // Browser style
   return new Uint8Array(length)
 }
