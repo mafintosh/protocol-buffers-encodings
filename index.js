@@ -21,9 +21,10 @@ exports.skip = function (type, buffer, offset) {
     case 1:
       return offset + 8
 
-    case 2:
+    case 2: {
       var len = varint.decode(buffer, offset)
       return offset + varint.decode.bytes + len
+    }
 
     case 3:
     case 4:
